@@ -17,6 +17,14 @@ export default function Toolkit() {
             </div>
           ))}
         </div>
+        <p>
+          <i>
+            honestly, who knows whether any of this matters anymore. we're just
+            prompting everything these days, adding "make no mistakes" at the
+            end, and the lucky few who haven't been laid off yet get to rewrite
+            it in rust 2 months later.
+          </i>
+        </p>
       </div>
       <div>
         <h2>Off hours</h2>

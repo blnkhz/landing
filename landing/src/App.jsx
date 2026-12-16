@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Marquee from './components/Marquee'
 import Experience from './components/Experience'
+import Projects from './components/Projects'
 import RuleSection from './components/RuleSection'
 import Toolkit from './components/Toolkit'
 import SayHi from './components/SayHi'
@@ -20,6 +21,7 @@ export default function App() {
         <Hero />
         <About />
         <Marquee />
+        <Projects />
         {sections.experience && <Experience />}
         <Toolkit />
         <RuleSection />
