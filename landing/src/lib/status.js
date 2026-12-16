@@ -1,7 +1,7 @@
 // The top bar shows a live readout from whichever automaton is under the middle
 // of the viewport. Sections register themselves; their engines write text every
 // frame, so this bypasses React state and touches the DOM node directly.
-const FALLBACK = 'B3/S23 · birth on 3 · survive on 2 or 3'
+const FALLBACK = ''
 const sections = new Map()
 let node = null
 let owner = 'none'
@@ -15,7 +15,8 @@ export const status = {
     return () => sections.delete(name)
   },
   set(name, text) {
-    if (name === owner && node && node.textContent !== text) node.textContent = text
+    if (name === owner && node && node.textContent !== text)
+      node.textContent = text
   },
   pick() {
     const mid = innerHeight / 2
