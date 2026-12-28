@@ -13,6 +13,7 @@ export const links = {
   plotter: 'https://blnkhz.github.io/plotter-tools',
   briking: 'https://brik.ing',
   plotka: 'https://plotka.app',
+  puff: 'https://puff.blnkhz.me',
   briking_ios:
     'https://apps.apple.com/us/app/brik-ing-brick-breaker/id6835135466',
   defy: 'https://defyallchallenges.com',
@@ -22,6 +23,7 @@ export const links = {
 // `kind` sits in the left column; `links` are extra links after the summary.
 // `press` (optional) is a list of { outlet, lang, title, href } shown under the project;
 // lang is the headline's language, for screen readers.
+// `image` (optional) sits to the right of the summary; `still` replaces it for reduced motion.
 export const projects = [
   {
     name: 'losien.to',
@@ -36,7 +38,7 @@ export const projects = [
     kind: 'game · web + iOS',
     // isNew: 'now on iOS',
     summary:
-      "a brick breaking game with unconventional play modes. very annoying at times, mostly on purpose. best enjoyed on a work computer, with a meeting in the background that could have been an email. doodle, word games, minesweeper, secret messages, eCards, github contribition graph, infinite play, you name it. you can embed your custom levels on your site as well. started as a bad UI battle with the bad keyboard mode and grew quite a bit since. I wanted to play this on a phone too, outside of a browser, so I just released an iOS port as well. it's also free and has no ads.",
+      "a brick breaking game with unconventional play modes. very annoying at times, mostly on purpose. best enjoyed on a work computer, with a meeting in the background that could have been an email. doodle, word games, minesweeper, secret messages, eCards, github contribution graph, infinite play, you name it. you can embed your custom levels on your site as well. started as a bad UI battle with the bad keyboard mode and grew quite a bit since. I wanted to play this on a phone too, outside of a browser, so I just released an iOS port as well. it's also free and has no ads.",
     links: [{ label: 'App Store', href: links.briking_ios }],
   },
   {
@@ -45,6 +47,20 @@ export const projects = [
     kind: 'electron desktop app · macOS · Windows',
     summary:
       'I wanted a single app to take over my usual 3-app doodle-to-plot workflow and finally ditch a bloated and expensive Adobe subscription. along the way, I added other features I was missing from existing plotter apps; customizable moiré patterns, single-outline hershey text, parallel pen gothic/textura fonts and a maze generator from any svg outline or in-app doodle. probably my most vibe-coded project to date, but this one is meant to be a means to creativity, not an end.',
+  },
+  {
+    name: 'puff',
+    href: links.puff,
+    kind: 'creative tool · web · three.js',
+    summary:
+      "another tool that's meant to replace a workflow, this time from doodle to 3D-like ASCII animation. it used to take Illustrator to smooth and inflate the doodle, then Blender for the ASCII shader. this one does both in the browser, and works with text, SVGs and 3D models too. I went a little overboard with the settings, so there's also a surprise me button. it exports GIFs, videos, embeds and a script that plays in your terminal.",
+    image: {
+      src: '/images/puff.gif',
+      still: '/images/puff-still.png',
+      width: 960,
+      height: 540,
+      alt: 'two spiky, balloon-like shapes made of ASCII characters, slowly turning from side to side',
+    },
   },
 ]
 
