@@ -835,9 +835,32 @@ footer a {
   gap: 10px;
   min-width: 0;
 }
-.project-body > p {
+.project-body > p,
+.project-media > p {
   margin: 0;
   max-width: 72ch;
+}
+/* summary on the left, image in the space to its right; stacked when there isn't any */
+.project-media {
+  display: grid;
+  grid-template-columns: minmax(0, 72ch) minmax(280px, 1fr);
+  gap: 20px clamp(20px, 3vw, 48px);
+  align-items: center;
+}
+/* the ratio trims the empty transparent bands above and below the artwork */
+.project-media img {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  aspect-ratio: 8 / 3;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+@media (max-width: 960px) {
+  .project-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .project h3 {
   margin: 0;

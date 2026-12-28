@@ -1,7 +1,16 @@
 import { funProjects, projects } from '../content'
 
 function Project({ project }) {
-  const { name, href, kind, isNew, summary, links = [], press = [] } = project
+  const {
+    name,
+    href,
+    kind,
+    isNew,
+    summary,
+    image,
+    links = [],
+    press = [],
+  } = project
   return (
     <li className="project">
       <p className="kind">
@@ -19,7 +28,27 @@ function Project({ project }) {
             {name} <small>↗</small>
           </a>
         </h3>
-        <p>{summary}</p>
+        {image ? (
+          <div className="project-media">
+            <p>{summary}</p>
+            <picture>
+              <source
+                media="(prefers-reduced-motion: reduce)"
+                srcSet={image.still}
+              />
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+        ) : (
+          <p>{summary}</p>
+        )}
         {links.length > 0 && (
           <p className="project-links">
             {links.map((l) => (
