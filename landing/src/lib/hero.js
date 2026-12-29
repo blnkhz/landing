@@ -14,8 +14,8 @@ const LEVELS = [1, 0.42, 0.2, 0.08]
 /**
  * The hero: the name, rasterised into a cell grid, is generation zero of Life.
  * Scroll position picks the generation. A breakout mode turns live cells into bricks.
- * Game state is reported through `onGame({ mode, message, again })` so React can
- * render the controls; mode is 'idle' | 'playing' | 'over'.
+ * Game state is reported through `onGame({ mode, message, again, fleeting })` so React can
+ * render the controls; mode is 'idle' | 'playing' | 'over'. A fleeting message fades out.
  */
 export function createHero({ section, stage, canvas, fill, onGame }) {
   const ctx = canvas.getContext('2d')
@@ -219,7 +219,11 @@ export function createHero({ section, stage, canvas, fill, onGame }) {
     G.vx = G.speed * Math.sin(a)
     G.vy = -G.speed * Math.cos(a)
     G.served = true
-    onGame({ mode: 'playing', message: 'every cell you break is gone from the automaton too' })
+    onGame({
+      mode: 'playing',
+      message: 'every cell you break is gone from the automaton too',
+      fleeting: true,
+    })
   }
 
   function endGame(win) {

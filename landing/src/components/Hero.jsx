@@ -49,21 +49,27 @@ export default function Hero() {
           BLNKHZ, Blanka Hooz
         </h1>
         <div className="hero-foot">
-          <p>
+          <p className="who">
             <i>blnkhz</i>
             <br />
             blanka hooz · software engineer
             <br />
             budapest, hungary <b>✈ los angeles, ca</b>
           </p>
-          <button
-            className="breakout-btn"
-            ref={playRef}
-            type="button"
-            onClick={() => engineRef.current.start()}
-          >
-            ▸ play breakout
-          </button>
+          <div className="play">
+            <button
+              className="breakout-btn"
+              ref={playRef}
+              type="button"
+              onClick={() => engineRef.current.start()}
+            >
+              ▸ play breakout
+            </button>
+            <p>every cell is a brick</p>
+          </div>
+          <a className="scroll-cue" href="#about">
+            <span>or scroll</span>
+          </a>
           <p className="hint">
             scroll advances the generations
             <br />
@@ -71,7 +77,12 @@ export default function Hero() {
           </p>
         </div>
         <div className="breakout-ui" hidden={game.mode === 'idle'}>
-          <p aria-live="polite">{game.message}</p>
+          <p
+            className={game.fleeting ? 'fleeting' : undefined}
+            aria-live="polite"
+          >
+            {game.message}
+          </p>
           <div className="breakout-actions">
             {game.mode === 'over' && (
               <button
