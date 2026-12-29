@@ -200,11 +200,12 @@ button:focus-visible {
   left: var(--gutter);
   right: var(--gutter);
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template:
+    'who play hint'
+    'who cue hint' / 1fr auto 1fr;
   align-items: end;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: 22px 24px;
   font-size: var(--step--1);
   letter-spacing: 0.05em;
   pointer-events: none;
@@ -212,8 +213,42 @@ button:focus-visible {
 .hero-foot p {
   margin: 0;
 }
+.hero-foot .who {
+  grid-area: who;
+}
 .hero-foot .hint {
+  grid-area: hint;
   text-align: right;
+}
+.hero-foot .play {
+  grid-area: play;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.scroll-cue {
+  grid-area: cue;
+  justify-self: center;
+  pointer-events: auto;
+  font-size: var(--step-0);
+  text-underline-offset: 5px;
+}
+/* sideways phones: no height to spare for the caption */
+@media (max-height: 480px) {
+  .hero-foot .play p {
+    display: none;
+  }
+}
+/* phones and upright tablets: one centered column, with the cue at the bottom edge */
+@media (max-width: 640px), (max-width: 960px) and (min-height: 600px) {
+  .hero-foot {
+    grid-template: 'play' 'who' 'cue' / 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+  .hero-foot .hint {
+    display: none;
+  }
 }
 .breakout-btn {
   pointer-events: auto;
@@ -230,19 +265,6 @@ button:focus-visible {
 .breakout-btn:hover {
   background: var(--paper);
   color: var(--ink);
-}
-/* the hero's invitation stays quiet: a small outlined tag, not a call to action */
-.hero-foot .breakout-btn {
-  background: transparent;
-  color: var(--ink);
-  font-size: var(--step--1);
-  padding: 5px 10px;
-  border-color: color-mix(in srgb, var(--ink) 35%, transparent);
-}
-.hero-foot .breakout-btn:hover {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
 }
 .breakout-btn.ghost {
   background: transparent;
@@ -267,6 +289,15 @@ button:focus-visible {
 }
 .breakout-ui p {
   margin: 0;
+}
+/* gone after 2s so it doesn't compete with the ball; it keeps its space, so quit stays put */
+.breakout-ui .fleeting {
+  animation: fade-away 0.3s 1.7s both;
+}
+@keyframes fade-away {
+  to {
+    opacity: 0;
+  }
 }
 .breakout-actions {
   display: flex;
@@ -856,6 +887,22 @@ footer a {
   aspect-ratio: 8 / 3;
   object-fit: cover;
   object-position: 50% 60%;
+}
+.project-media picture {
+  max-width: 520px;
+}
+/* tall artwork would be tiny in that wide frame, so it keeps its own shape */
+.project-media img.tall {
+  width: auto;
+  height: 280px;
+  aspect-ratio: auto;
+  margin-inline: auto;
+}
+/* and next to the text, it also uses the space beside the heading and the links */
+@media (min-width: 961px) {
+  .project-media img.tall {
+    margin-block: -56px -32px;
+  }
 }
 @media (max-width: 960px) {
   .project-media {

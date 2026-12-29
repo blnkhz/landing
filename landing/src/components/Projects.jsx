@@ -37,6 +37,7 @@ function Project({ project }) {
                 srcSet={image.still}
               />
               <img
+                className={image.height > image.width ? 'tall' : undefined}
                 src={image.src}
                 alt={image.alt}
                 width={image.width}

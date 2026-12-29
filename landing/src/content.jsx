@@ -10,10 +10,14 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/blnkhz/',
   studio: 'https://latestagehumanism.com',
   losien: 'https://losien.to',
+  losien_features: 'https://losien.to/features',
   plotter: 'https://blnkhz.github.io/plotter-tools',
   briking: 'https://brik.ing',
   plotka: 'https://plotka.app',
   puff: 'https://puff.blnkhz.me',
+  glittor: 'https://glittor.blnkhz.me/',
+  glittor_text: 'https://glittor.blnkhz.me/glitter-text/',
+  glittor_blinkies: 'https://glittor.blnkhz.me/blinkie-maker/',
   briking_ios:
     'https://apps.apple.com/us/app/brik-ing-brick-breaker/id6835135466',
   defy: 'https://defyallchallenges.com',
@@ -31,6 +35,7 @@ export const projects = [
     kind: 'web + iOS · at latestagehumanism.com',
     summary:
       "somewhere along the way, social media stopped being somewhere I wanted to spend time. between the clickbait, rage bait, endless ads, and increasingly manufactured personas, I mostly checked out and haven't posted in three years. but I still miss the internet as a place for honest thoughts, odd observations, and glimpses into other people's lives, so I built my humble version of it. losien.to is an honest corner of the internet for thoughts that don't have anywhere else to go, from unsent letters and 2 a.m. realizations to everything you'd never put on LinkedIn. pin notes to physical locations, browse a map of what strangers are feeling, toss disappearing thoughts into the void, or start a local bulletin board. you can be a little weird here. no influencers, follower counts, algorithms, ads, or scraping posts to train AI. it's free to use (funded by stickers, merch, and optional tips later on), and nobody can pay for extra reach or boost their spot on the map. beta available as a web app with the waitlist open now; iOS app coming early 2027.",
+    links: [{ label: 'take a look', href: links.losien_features }],
   },
   {
     name: 'brik.ing',
@@ -39,7 +44,7 @@ export const projects = [
     // isNew: 'now on iOS',
     summary:
       "a brick breaking game with unconventional play modes. very annoying at times, mostly on purpose. best enjoyed on a work computer, with a meeting in the background that could have been an email. doodle, word games, minesweeper, secret messages, eCards, github contribution graph, infinite play, you name it. you can embed your custom levels on your site as well. started as a bad UI battle with the bad keyboard mode and grew quite a bit since. I wanted to play this on a phone too, outside of a browser, so I just released an iOS port as well. it's also free and has no ads.",
-    links: [{ label: 'App Store', href: links.briking_ios }],
+    links: [{ label: 'app store', href: links.briking_ios }],
   },
   {
     name: 'Plotka',
@@ -62,6 +67,20 @@ export const projects = [
       alt: 'two spiky, balloon-like shapes made of ASCII characters, slowly turning from side to side',
     },
   },
+  {
+    name: 'glittor',
+    href: links.glittor,
+    kind: 'creative tool · web · WebGL',
+    summary:
+      "I needed a simple GIF tool with no sign-up, no watermark and no subscription. it turns photos into glitter GIF stickers, for anyone who misses the sparkly part of the old internet. you outline the subject by hand (no AI cutouts), pick a finish, then make it spin, wiggle or peel. finishes go from tastefully shiny to way too much glitter, and you can hide a message on the back. there's also a text version with word art, and a blinkie maker for messages that fit in 150 pixels. your photos never leave your browser. here's cat #2 sleeping (and, unbeknownst to him, modeling for losien.to glitter stickers) while getting turned into a glitter sticker.",
+    image: {
+      src: '/images/glittor.gif',
+      still: '/images/glittor-still.png',
+      width: 428,
+      height: 480,
+      alt: 'a sleepy tabby cat covered in losien.to stickers, cut out as a sticker with a glitter border, gently swaying',
+    },
+  },
 ]
 
 export const funProjects = [
@@ -79,26 +98,26 @@ export const funProjects = [
     ],
     press: [
       {
-        outlet: 'GIGAZINE · JP',
+        outlet: 'GIGAZINE · JP 🇯🇵',
         lang: 'ja',
         title:
           '500円のテック系TシャツにプリントされたMicrosoftの期限切れドメインを登録して復活させた体験談',
         href: 'https://gigazine.net/news/20261209-microsoft-2007-campaign-url-revived/',
       },
       {
-        outlet: 't3n · DE',
+        outlet: 't3n · DE 🇩🇪',
         lang: 'de',
         title: 'Alte Microsoft-Webseite von Entwicklerin registriert',
         href: 'https://t3n.de/news/alte-microsoft-webseite-von-entwicklerin-registriert-1777940/',
       },
       {
-        outlet: 'Root.cz · CZ',
+        outlet: 'Root.cz · CZ 🇨🇿',
         lang: 'cs',
         title: 'Softwarová sklizeň (9. 12. 2026)',
         href: 'https://www.root.cz/clanky/softwarova-sklizen-9-12-2026/',
       },
       {
-        outlet: 'GeekNews · KR',
+        outlet: 'GeekNews · KR 🇰🇷',
         lang: 'ko',
         title: '$3 티셔츠에서 발견한 죽은 Microsoft URL을 등록했습니다',
         href: 'https://news.hada.io/topic?id=38585',
