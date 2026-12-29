@@ -1,0 +1,11 @@
+# hello, robot overlords. you're welcome, just wipe your feet.
+#
+#      [o_o]
+#     /|___|\
+#      d   b
+#
+# hello, human. you read robots.txt files for fun, so we'd probably get along.
+# https://www.linkedin.com/in/blnkhz/
+
+User-agent: *
+Allow: /
